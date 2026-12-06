@@ -179,6 +179,10 @@
         "orchestrator": {
           "model": [
             {
+              "id": "proxy/kimi-k3.1-pro",
+              "variant": "high"
+            },
+            {
               "id": "proxy/gpt-6.2-sol-fast",
               "variant": "high"
             },
@@ -214,7 +218,8 @@
             {
               "id": "proxy/gpt-6.2-sol-fast",
               "variant": "medium"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         },
         "librarian": {
@@ -234,7 +239,8 @@
             {
               "id": "proxy/gpt-6-astra",
               "variant": "high"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         },
         "explorer": {
@@ -254,7 +260,8 @@
             {
               "id": "proxy/gpt-6-astra",
               "variant": "high"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         },
         "designer": {
@@ -274,7 +281,8 @@
             {
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         },
         "fixer": {
@@ -294,7 +302,8 @@
             {
               "id": "proxy/gpt-6-astra",
               "variant": "high"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         },
         "observer": {
@@ -310,7 +319,8 @@
             {
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
-            }
+            },
+            "proxy/kimi-k3.1-pro"
           ]
         }
       }
