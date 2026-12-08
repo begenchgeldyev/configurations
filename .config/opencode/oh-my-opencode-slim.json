@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "work",
+  "preset": "gpt",
   "sessionPresetRouting": true,
   "multiplexer": {
     "type": "herdr",
@@ -180,6 +180,62 @@
           ],
           "skills": [],
           "mcps": []
+        }
+      }
+    },
+    "gpt": {
+      "extends": "work",
+      "agents": {
+        "orchestrator": {
+          "model": [
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"}
+          ]
+        },
+        "oracle": {
+          "model": [
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"}
+          ]
+        },
+        "librarian": {
+          "model": [
+            {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"}
+          ]
+        },
+        "explorer": {
+          "model": [
+            {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"}
+          ]
+        },
+        "designer": {
+          "model": [
+            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"}
+          ]
+        },
+        "fixer": {
+          "model": [
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"}
+          ]
+        },
+        "observer": {
+          "model": [
+            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-5.6-terra", "variant": "high"}
+          ]
         }
       }
     },
