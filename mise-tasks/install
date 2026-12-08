@@ -9,9 +9,18 @@ dry_run=${usage_dry_run:-false}
 stamp=$(date +%s)
 act() { [[ $dry_run == true ]] || "$@"; }
 
+last_skill=
 while IFS= read -r -d '' rel; do
+  backup_rel=$rel
   case $rel in
     .gitignore | .env.example | README.md | CHANGELOG.md | mise-tasks/*) continue ;;
+    .agents/skills/*/*)
+      skill_path=${rel#.agents/skills/}
+      skill_name=${skill_path%%/*}
+      rel=.agents/skills/$skill_name
+      [[ $rel == "$last_skill" ]] && continue
+      last_skill=$rel
+      backup_rel=.agents/skills/.$skill_name ;;
     .config/opencode/plugins/memory-brief.ts)
       # Copied, not linked: the plugin loader fails to import a symlinked .ts
       # entrypoint, so this one file must be a real file in the config dir.
@@ -28,12 +37,13 @@ while IFS= read -r -d '' rel; do
   elif [[ ! -e $dst && ! -L $dst ]]; then
     echo "link     ~/$rel"
     act mkdir -p "$(dirname "$dst")"
-  elif [[ ! -L $dst ]] && cmp -s "$src" "$dst"; then
+  elif [[ ! -L $dst && ! -d $src ]] && cmp -s "$src" "$dst"; then
     echo "replace  ~/$rel (identical)"
     act rm "$dst"
   else
-    echo "backup   ~/$rel -> ~/$rel.bak.$stamp"
-    act mv "$dst" "$dst.bak.$stamp"
+    backup=$backup_rel.bak.$stamp
+    echo "backup   ~/$rel -> ~/$backup"
+    act mv "$dst" "$HOME/$backup"
   fi
   act ln -s "$src" "$dst"
 done < <(git -C "$repo" ls-files -z)

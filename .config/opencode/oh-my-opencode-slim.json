@@ -1,7 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
   "preset": "gpt",
-  "sessionPresetRouting": true,
   "multiplexer": {
     "type": "herdr",
     "viewer": "mini"
@@ -12,6 +11,18 @@
     "enabled": true
   },
   "stripOrchestratorModel": false,
+  "agents": {
+    "comment-review": {
+      "description": "Independently reviews added and changed code comments before publishing a pull or merge request",
+      "model": "proxy/gpt-6-luna",
+      "variant": "high",
+      "skills": ["no-comments"],
+      "mcps": [],
+      "permission": {"*": "deny", "read": "allow", "grep": "allow", "glob": "allow"},
+      "prompt": "Load no-comments and use its read-only review mode. Inspect only added or changed code comments from the caller's diff; read surrounding code and applicable repository conventions to verify them. Report file:line and DELETE, MUST KILL, or KEEP(reason); say when evidence is missing. Return findings only and never edit files.",
+      "orchestratorPrompt": "@comment-review\n- Before creating or updating an MR/PR, once all writers are done, check the final publishable diff against its target. If code comments were added or changed, delegate one independent read-only pass to @comment-review. Pass the exact diff hunks with paths, line numbers and worktree path. Skip if no code comments changed. Reconcile findings before publishing; if the agent is unavailable, report the check as not run and do not substitute another model."
+    }
+  },
   "presets": {
     "work": {
       "agents": {
@@ -23,7 +34,7 @@
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
@@ -36,7 +47,8 @@
             }
           ],
           "skills": [
-            "*"
+            "*",
+            "!tdd"
           ],
           "mcps": [
             "jira",
@@ -55,14 +67,15 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
             "proxy/kimi-k3.1-pro"
           ],
           "skills": [
-            "simplify"
+            "simplify",
+            "no-comments"
           ],
           "mcps": [
             "context7"
@@ -81,7 +94,7 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
@@ -104,7 +117,7 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
@@ -126,7 +139,7 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
@@ -146,7 +159,7 @@
           "model": [
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
@@ -159,13 +172,15 @@
             },
             "proxy/kimi-k3.1-pro"
           ],
-          "skills": [],
+          "skills": [
+            "no-comments"
+          ],
           "mcps": []
         },
         "observer": {
           "model": [
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
@@ -188,52 +203,52 @@
       "agents": {
         "orchestrator": {
           "model": [
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"}
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"}
           ]
         },
         "oracle": {
           "model": [
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"},
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"}
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"}
           ]
         },
         "librarian": {
           "model": [
             {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"}
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"}
           ]
         },
         "explorer": {
           "model": [
             {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"}
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"}
           ]
         },
         "designer": {
           "model": [
-            {"id": "proxy/gpt-6-astra", "variant": "high"},
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"}
           ]
         },
         "fixer": {
           "model": [
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"}
           ]
         },
         "observer": {
           "model": [
-            {"id": "proxy/gpt-6.2-sol-fast", "variant": "high"},
-            {"id": "proxy/gpt-6-astra", "variant": "high"},
+            {"id": "proxy/gpt-6.2-sol", "variant": "high"},
+            {"id": "proxy/gpt-6.2-astra", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"}
           ]
         }
@@ -249,11 +264,11 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {
@@ -278,11 +293,11 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             "proxy/kimi-k3.1-pro"
@@ -291,11 +306,11 @@
         "librarian": {
           "model": [
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {
@@ -312,11 +327,11 @@
         "explorer": {
           "model": [
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {
@@ -337,11 +352,11 @@
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {
@@ -354,11 +369,11 @@
         "fixer": {
           "model": [
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {
@@ -375,11 +390,11 @@
         "observer": {
           "model": [
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "high"
             },
             {
-              "id": "proxy/gpt-6.2-sol-fast",
+              "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
             {

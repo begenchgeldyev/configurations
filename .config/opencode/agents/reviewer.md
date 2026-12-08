@@ -44,7 +44,13 @@ git log <fixed-point>..HEAD --oneline
 
 Use the three-dot diff so the comparison is against the merge-base.
 
-Stop if the ref is invalid or the diff is empty.
+If that diff is empty but `git status --porcelain` is not, the work is still in
+the working tree. Review `git diff <fixed-point>` plus the untracked files from
+`git status --porcelain`, and open the report by saying you reviewed uncommitted
+changes against the fixed point because no commits sit between them.
+
+Stop only if the ref is invalid, or if both the committed diff and the working
+tree are empty.
 
 ## 2. Identify the spec source
 
