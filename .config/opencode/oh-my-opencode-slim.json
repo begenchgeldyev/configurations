@@ -38,7 +38,7 @@
         "orchestrator": {
           "model": [
             {
-              "id": "proxy/kimi-k3.1-pro",
+              "id": "proxy-kimi/kimi-k3.1-pro",
               "variant": "high"
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
@@ -80,7 +80,7 @@
               "variant": "high"
             },
             {"id": "synecta/ext-ollama-deepseek-v4.1-flash", "variant": "high"},
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [
             "simplify",
@@ -111,7 +111,7 @@
               "id": "proxy/gpt-6-astra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [],
           "mcps": [
@@ -136,7 +136,7 @@
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [],
           "mcps": []
@@ -156,7 +156,7 @@
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [],
           "mcps": [
@@ -179,7 +179,7 @@
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [
             "no-comments"
@@ -200,7 +200,7 @@
               "id": "synecta/ext-ollama-deepseek-v4.1-flash",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ],
           "skills": [],
           "mcps": []
@@ -226,7 +226,7 @@
         },
         "librarian": {
           "model": [
-            {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
+            {"id": "proxy-kimi/kimi-k3.1-pro", "variant": "high"},
             {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
             {"id": "proxy/gpt-6.2-astra", "variant": "high"}
@@ -234,7 +234,7 @@
         },
         "explorer": {
           "model": [
-            {"id": "proxy/kimi-k3.1-pro", "variant": "high"},
+            {"id": "proxy-kimi/kimi-k3.1-pro", "variant": "high"},
             {"id": "proxy/gpt-6.2-sol", "variant": "high"},
             {"id": "proxy/gpt-5.6-terra", "variant": "high"},
             {"id": "proxy/gpt-6.2-astra", "variant": "high"}
@@ -269,7 +269,7 @@
         "orchestrator": {
           "model": [
             {
-              "id": "proxy/kimi-k3.1-pro",
+              "id": "proxy-kimi/kimi-k3.1-pro",
               "variant": "high"
             },
             {
@@ -309,7 +309,7 @@
               "id": "proxy/gpt-6.1-sol-fast",
               "variant": "medium"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         },
         "librarian": {
@@ -330,7 +330,7 @@
               "id": "proxy/gpt-6-astra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         },
         "explorer": {
@@ -351,7 +351,7 @@
               "id": "proxy/gpt-6-astra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         },
         "designer": {
@@ -372,7 +372,7 @@
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         },
         "fixer": {
@@ -393,7 +393,7 @@
               "id": "proxy/gpt-6-astra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         },
         "observer": {
@@ -410,7 +410,7 @@
               "id": "proxy/gpt-5.6-terra",
               "variant": "high"
             },
-            "proxy/kimi-k3.1-pro"
+            "proxy-kimi/kimi-k3.1-pro"
           ]
         }
       }
