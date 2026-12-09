@@ -9,14 +9,6 @@ dry_run=${usage_dry_run:-false}
 stamp=$(date +%s)
 act() { [[ $dry_run == true ]] || "$@"; }
 
-legacy_reviewer=.config/opencode/agents/reviewer.md
-if [[ -f $repo/.config/opencode/oh-my-opencode-slim/reviewer.md && ! -e $repo/$legacy_reviewer &&
-      -L $HOME/$legacy_reviewer && $(readlink "$HOME/$legacy_reviewer") == "$repo/$legacy_reviewer" ]]; then
-  backup=$legacy_reviewer.bak.$stamp
-  echo "backup   ~/$legacy_reviewer -> ~/$backup"
-  act mv "$HOME/$legacy_reviewer" "$HOME/$backup"
-fi
-
 last_skill=
 while IFS= read -r -d '' rel; do
   backup_rel=$rel

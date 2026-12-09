@@ -28,40 +28,8 @@
       "variant": "high",
       "skills": [],
       "mcps": [],
-      "permission": {
-        "*": "deny",
-        "read": "allow",
-        "grep": "allow",
-        "glob": "allow",
-        "question": "deny",
-        "shell": {
-          "git rev-parse ?*": "allow",
-          "git diff ?*": "allow",
-          "git log ?* --oneline": "allow",
-          "git status --porcelain": "allow",
-          "git remote -v": "allow",
-          "gh issue view *": "allow",
-          "gh pr view *": "allow",
-          "glab issue view *": "allow",
-          "glab mr view *": "allow",
-          "git rev-parse -*": "deny",
-          "git rev-parse * ?*": "deny",
-          "git diff -*": "deny",
-          "git diff * ?*": "deny",
-          "git log -*": "deny",
-          "git log * * --oneline": "deny",
-          "git*\t*": "deny",
-          "git*\n*": "deny",
-          "git*\r*": "deny",
-          "*--web*": "deny",
-          "* -w*": "deny",
-          "*\"*": "deny",
-          "*'*": "deny",
-          "*$*": "deny",
-          "*>*": "deny",
-          "*<*": "deny"
-        }
-      }
+      "permission": {"*": "deny", "read": "allow", "grep": "allow", "glob": "allow", "question": "deny", "shell": {"git rev-parse --verify --end-of-options ?*": "allow", "git --no-pager diff --no-ext-diff --no-textconv --end-of-options ?* --": "allow", "git --no-pager log --oneline --end-of-options ?*..HEAD --": "allow", "git --no-optional-locks status --porcelain": "allow", "*>*": "deny", "*<*": "deny"}},
+      "prompt": "Require a caller-supplied fixed point. Resolve it with `git rev-parse --verify --end-of-options REF^{commit}`; stop if missing or invalid. Use the SHA in `git --no-pager diff --no-ext-diff --no-textconv --end-of-options SHA...HEAD --` and `git --no-pager log --oneline --end-of-options SHA..HEAD --`. When requested or the committed diff is empty, diff against SHA instead and read untracked files from `git --no-optional-locks status --porcelain`; say what you reviewed. Use the supplied or local spec. Consult docs/agents/issue-tracker.md for references and flag issues whose contents the caller must supply. Report independent Standards and Spec sections, with file:line and worst findings first per axis. For Standards, prioritize repository rules over common Fowler smells, distinguish violations from judgment calls, and skip tool-enforced rules. For Spec, cite the requirement behind each conformance finding; if no spec is available, say so and skip that axis. Never edit, stage, commit, or revert."
     }
   },
   "presets": {
