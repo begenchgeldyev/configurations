@@ -21,6 +21,47 @@
       "permission": {"*": "deny", "read": "allow", "grep": "allow", "glob": "allow"},
       "prompt": "Load no-comments and use its read-only review mode. Inspect only added or changed code comments from the caller's diff; read surrounding code and applicable repository conventions to verify them. Report file:line and DELETE, MUST KILL, or KEEP(reason); say when evidence is missing. Return findings only and never edit files.",
       "orchestratorPrompt": "@comment-review\n- Before creating or updating an MR/PR, once all writers are done, check the final publishable diff against its target. If code comments were added or changed, delegate one independent read-only pass to @comment-review. Pass the exact diff hunks with paths, line numbers and worktree path. Skip if no code comments changed. Reconcile findings before publishing; if the agent is unavailable, report the check as not run and do not substitute another model."
+    },
+    "reviewer": {
+      "description": "Reviews code changes against repository standards and the originating spec",
+      "model": "proxy/gpt-6-astra",
+      "variant": "high",
+      "skills": [],
+      "mcps": [],
+      "permission": {
+        "*": "deny",
+        "read": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "question": "deny",
+        "shell": {
+          "git rev-parse ?*": "allow",
+          "git diff ?*": "allow",
+          "git log ?* --oneline": "allow",
+          "git status --porcelain": "allow",
+          "git remote -v": "allow",
+          "gh issue view *": "allow",
+          "gh pr view *": "allow",
+          "glab issue view *": "allow",
+          "glab mr view *": "allow",
+          "git rev-parse -*": "deny",
+          "git rev-parse * ?*": "deny",
+          "git diff -*": "deny",
+          "git diff * ?*": "deny",
+          "git log -*": "deny",
+          "git log * * --oneline": "deny",
+          "git*\t*": "deny",
+          "git*\n*": "deny",
+          "git*\r*": "deny",
+          "*--web*": "deny",
+          "* -w*": "deny",
+          "*\"*": "deny",
+          "*'*": "deny",
+          "*$*": "deny",
+          "*>*": "deny",
+          "*<*": "deny"
+        }
+      }
     }
   },
   "presets": {
