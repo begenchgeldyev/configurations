@@ -220,11 +220,17 @@
         },
         "gpt-6.1-sol": {
           "modelID": "gpt-6.1-sol",
-          "name": "GPT-6.1 Sol (proxy)"
+          "name": "GPT-6.1 Sol (proxy)",
+          "capabilities": {
+            "freeform": []
+          }
         },
         "gpt-6.1-sol-fast": {
           "modelID": "gpt-6.1-sol-fast",
-          "name": "GPT-6.1 Sol Fast (proxy, priority)"
+          "name": "GPT-6.1 Sol Fast (proxy, priority)",
+          "capabilities": {
+            "freeform": []
+          }
         },
         "gpt-6-sol-fast": {
           "modelID": "gpt-6-sol-fast",
