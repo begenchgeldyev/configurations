@@ -10,9 +10,8 @@ Outside deepwork, do NOT call the reviewer unless the user asks for it.
 The reviewer covers repository standards and spec conformance; it does not replace deepwork's @oracle phase gates. Hand Oracle the reviewer's verdict instead of asking it to repeat a standards/spec review, and do not spawn a second reviewer for the same diff.
 
 How to call (foreground — its verdict is the input to your next step):
-subagent(agent: "reviewer", description: "Review deepwork diff", background: false, prompt: "Fixed point: <base branch or SHA the deepwork run started from>. Spec: <path, issue key, or 'No spec'>. <uncommitted note if applicable>")
-- ALWAYS pass the fixed point explicitly; the reviewer cannot ask for it as a subagent.
-- By default the reviewer diffs `<fixed-point>...HEAD`, which ignores uncommitted work. If any change is not committed, add to the prompt: "Changes are uncommitted: review `git diff <fixed-point>` (working tree) instead of `<fixed-point>...HEAD`, and read the untracked files listed by `git status --porcelain`: <list them>."
+- The caller prepares the diff: use `git diff <fixed-point>...HEAD` for committed changes, or `git diff <fixed-point>` plus changed untracked paths for working-tree changes.
+- Pass the diff or a readable path to it, the worktree path, and the spec or its readable path (or `No spec`). The reviewer has no shell access.
 - The reviewer cannot write files: transcribe its output to `.slim/deepwork/<task-slug>/review.md` (first line: a one-line verdict) and log only that line plus the path in the progress file.
 
 After it returns: fix every hard standards violation and every incorrect/missing/partial spec requirement. Judgement-call smells: fix if cheap, otherwise mention them in the final answer. If there is no spec, pass 'No spec' (the reviewer then runs the Standards axis only). Re-review only after fixing blockers it cited — delta diff and those blockers only, at most twice; never re-run it on an unchanged diff. Then continue with the @oracle gate.
